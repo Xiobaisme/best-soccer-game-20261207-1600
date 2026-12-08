@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garuda Strikers — a 3-minute football match</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header id="hud">
+    <div class="team home"><span class="team-name">GARUDA</span><span class="team-score" id="score-garuda">0</span></div>
+    <div id="match-clock" title="Time left">03:00</div>
+    <div class="team away"><span class="team-score" id="score-visitors">0</span><span class="team-name">VISITORS</span></div>
+  </header>
+  <div id="difficulty-badge">Difficulty: <span id="difficulty-label">Pro</span></div>
+
+  <div id="stamina-wrap">
+    <div id="stamina-label">STAMINA 100%</div>
+    <div id="stamina-bar"><div id="stamina-fill"></div></div>
+  </div>
+
+  <ul id="feed" aria-live="polite"></ul>
+  <div id="hint">WASD / Arrows move · SHIFT sprint · X pass · SPACE hold to shoot · Click shoot / pass · C switch player</div>
+
+  <div id="goal-banner" aria-live="assertive">
+    <div id="goal-banner-text">GOAL!</div>
+    <div id="goal-banner-sub"></div>
+  </div>
+
+  <section id="overlay-title" class="overlay visible">
+    <div class="panel">
+      <h1>GARUDA <span>STRIKERS</span></h1>
+      <p class="tagline">Three minutes. One ball. A whole stadium in red.</p>
+      <p class="brief">You are Garuda's No. 9. Dribble, pass and shoot your way past the
+        Visitors before the clock runs out — the crowd, the horn and the scoreboard
+        are all watching.</p>
+      <div class="difficulty-row" role="group" aria-label="Difficulty">
+        <button id="btn-diff-amateur" type="button">Amateur</button>
+        <button id="btn-diff-pro" type="button" class="selected">Pro</button>
+        <button id="btn-diff-legend" type="button">Legend</button>
+      </div>
+      <button id="btn-start" type="button" class="primary">▶&nbsp; Kick off</button>
+      <div class="controls">
+        <div><kbd>W A S D</kbd> / <kbd>← ↑ ↓ →</kbd> move</div>
+        <div><kbd>Shift</kbd> sprint (drains stamina)</div>
+        <div><kbd>X</kbd> pass to the best teammate</div>
+        <div><kbd>Space</kbd> hold to charge a shot, release to shoot</div>
+        <div><kbd>Click</kbd> shoot at the point, or pass toward it</div>
+        <div><kbd>C</kbd> switch player · <kbd>P</kbd> pause · <kbd>M</kbd> mute</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overlay-pause" class="overlay">
+    <div class="panel">
+      <h2>Paused</h2>
+      <p class="brief">Take a breath. The crowd is waiting.</p>
+      <button id="btn-resume" type="button" class="primary">Resume</button>
+      <button id="btn-restart-pause" type="button">Restart match</button>
+      <button id="btn-quit-title" type="button">Quit to title</button>
+    </div>
+  </section>
+
+  <section id="overlay-fulltime" class="overlay">
+    <div class="panel">
+      <h2 id="fulltime-title">FULL TIME</h2>
+      <p id="fulltime-score" class="final-score">GARUDA 0 – 0 VISITORS</p>
+      <table id="fulltime-stats-table">
+        <thead><tr><th></th><th>GARUDA</th><th>VISITORS</th></tr></thead>
+        <tbody id="fulltime-stats"></tbody>
+      </table>
+      <button id="btn-again" type="button" class="primary">Play again</button>
+      <button id="btn-title-after" type="button">Back to title</button>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { Game } from './js/main.js';
+  window.__game = new Game(document.getElementById('game'));
+</script>
+</body>
+</html>
